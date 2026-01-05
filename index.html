@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Digital - Jasa Pembuatan Website & Bot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #ff9e00;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .admin-info {
+            background: var(--light);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-info i {
+            color: var(--success);
+        }
+
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            transform: scale(1.05);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, var(--accent), #b5179e);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        /* Hamburger Menu for Mobile - SUPER SMOOTH VERSION */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 32px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .hamburger-line:nth-child(1) {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        .hamburger-line:nth-child(2) {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .hamburger-line:nth-child(3) {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        .hamburger-menu.active .hamburger-line:nth-child(1) {
+            transform: translateY(10.5px) rotate(45deg);
+            background-color: var(--accent);
+            box-shadow: 0 2px 4px rgba(247, 37, 133, 0.3);
+        }
+
+        .hamburger-menu.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.2);
+        }
+
+        .hamburger-menu.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10.5px) rotate(-45deg);
+            background-color: var(--accent);
+            box-shadow: 0 2px 4px rgba(247, 37, 133, 0.3);
+        }
+
+        /* Efek hover pada hamburger menu */
+        .hamburger-menu:hover .hamburger-line {
+            background-color: var(--secondary);
+            transform: scaleX(1.05);
+        }
+
+        .hamburger-menu.active:hover .hamburger-line {
+            background-color: #b5179e;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HOME PAGE STYLES */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 15px 0;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .order-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            transform: scale(1.05);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 35px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cart-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cart-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding-top: 20px;
+            border-top: 2px dashed #ddd;
+            color: var(--primary);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(247, 37, 133, 0.3);
+        }
+
+        .price-update-info {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* CHECKOUT MODAL STYLES */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checkout-content h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-items {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .checkout-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 15px 0;
+            color: var(--primary);
+        }
+
+        .payment-methods {
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .payment-icon.dana { background: #00B9F2; }
+        .payment-icon.ovo { background: #4C2A86; }
+        .payment-icon.gopay { background: #00B900; }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .cancel-btn {
+            background: #f8f9fa;
+            color: var(--dark);
+            border: 2px solid #ddd;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #e9ecef;
+            border-color: #ccc;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.3s;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        /* CONTACT PAGE STYLES */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .contact-btn:hover {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--accent), #b5179e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(247, 37, 133, 0.3);
+        }
+
+        /* FAQ PAGE STYLES */
+        .faq-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 0;
+            cursor: pointer;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin: 0;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, margin-top 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            margin-top: 15px;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* RATING PAGE STYLES */
+        .rating-header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .rating-stars {
+            font-size: 3rem;
+            color: gold;
+            margin-bottom: 15px;
+        }
+
+        .rating-average {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .testimonial-rating {
+            color: gold;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-content {
+            color: #666;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .testimonial-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .rating-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .star-rating i {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .star-rating i.active {
+            color: gold;
+        }
+
+        /* BLOGS PAGE STYLES */
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            position: relative;
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .blog-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 12px;
+        }
+
+        .newsletter {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: flex;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mobile-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                z-index: 1000;
+                display: none;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                backdrop-filter: blur(5px);
+                transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .mobile-nav.active {
+                display: flex;
+                animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .mobile-nav-btn {
+                background: linear-gradient(45deg, var(--primary), var(--secondary));
+                color: white;
+                border: none;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-size: 1.2rem;
+                margin: 10px 0;
+                width: 80%;
+                cursor: pointer;
+                transition: all 0.3s;
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            .mobile-nav.active .mobile-nav-btn {
+                transform: translateY(0);
+                opacity: 1;
+                transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                transition-delay: calc(0.1s * var(--i, 0));
+            }
+
+            .mobile-nav-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            }
+
+            .close-mobile-nav {
+                position: absolute;
+                top: 25px;
+                right: 25px;
+                background: none;
+                border: none;
+                font-size: 2.5rem;
+                color: var(--primary);
+                cursor: pointer;
+                transition: all 0.3s;
+                z-index: 1001;
+            }
+
+            .close-mobile-nav:hover {
+                color: var(--accent);
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid,
+            .contact-grid,
+            .testimonials-grid,
+            .blogs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            
+            .admin-info span {
+                font-size: 0.9rem;
+            }
+            
+            .product-price {
+                font-size: 1.6rem;
+            }
+            
+            .checkout-content {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="showPage('home')">
+                <i class="fas fa-store"></i>
+                <h1>Toko Digital</h1>
+            </div>
+            
+            <div class="admin-info">
+                <i class="fas fa-shield-alt"></i>
+                <span>Semua produk yang anda beli di jamin aman</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn" onclick="showPage('contact')">
+                    <i class="fas fa-envelope"></i> Contact
+                </button>
+                <button class="nav-btn" onclick="showPage('faq')">
+                    <i class="fas fa-question-circle"></i> FAQ
+                </button>
+                <button class="nav-btn" onclick="showPage('rating')">
+                    <i class="fas fa-star"></i> Rating
+                </button>
+                <button class="nav-btn" onclick="showPage('blogs')">
+                    <i class="fas fa-blog"></i> Blogs
+                </button>
+            </div>
+            
+            <!-- Hamburger Menu for Mobile - SUPER SMOOTH -->
+            <div class="hamburger-menu" id="hamburgerMenu" onclick="toggleMobileNav()">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <button class="close-mobile-nav" onclick="closeMobileNav()">&times;</button>
+            <button class="mobile-nav-btn" onclick="showPage('home'); closeMobileNav()">
+                <i class="fas fa-home"></i> Home
+            </button>
+            <button class="mobile-nav-btn" onclick="showPage('contact'); closeMobileNav()">
+                <i class="fas fa-envelope"></i> Contact
+            </button>
+            <button class="mobile-nav-btn" onclick="showPage('faq'); closeMobileNav()">
+                <i class="fas fa-question-circle"></i> FAQ
+            </button>
+            <button class="mobile-nav-btn" onclick="showPage('rating'); closeMobileNav()">
+                <i class="fas fa-star"></i> Rating
+            </button>
+            <button class="mobile-nav-btn" onclick="showPage('blogs'); closeMobileNav()">
+                <i class="fas fa-blog"></i> Blogs
+            </button>
+        </div>
+
+        <!-- HOME PAGE -->
+        <div class="main-content active" id="homePage">
+            <div class="products-grid" id="productsContainer">
+                <!-- Produk akan dimuat via JavaScript -->
+            </div>
+
+            <div class="cart-section">
+                <h2><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+                <div class="cart-items" id="cartItems">
+                    <p style="text-align: center; color: #888;">Keranjang kosong</p>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">Rp 0</span>
+                </div>
+                <button class="checkout-btn" onclick="openCheckoutModal()">
+                    <i class="fas fa-paper-plane"></i> Pesan Sekarang
+                </button>
+                
+                <div class="price-update-info">
+                    <i class="fas fa-info-circle"></i>
+                    Harga produk dapat berubah
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="main-content" id="contactPage">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3 class="contact-title">Telegram</h3>
+                    <p class="contact-info">@Ryuzen54</p>
+                    <a href="https://t.me/admin_tokodigital" class="contact-btn" target="_blank">
+                        <i class="fab fa-telegram"></i> Chat via Telegram
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="contact-title">WhatsApp</h3>
+                    <p class="contact-info">+6282130455080</p>
+                    <a href="https://wa.me/6282130455080" class="contact-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="contact-title">Email</h3>
+                    <p class="contact-info">rizkyaimanf001@gmail.com</p>
+                    <a href="mailto:rizkyaimanf001@gmail.com" class="contact-btn">
+                        <i class="fas fa-envelope"></i> Kirim Email
+                    </a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2><i class="fas fa-paper-plane"></i> Kirim Pesan</h2>
+                <p style="color: #666; margin-bottom: 20px;">Isi form di bawah untuk konsultasi atau pertanyaan</p>
+                
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" class="form-control" placeholder="Masukkan nama Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email / Telegram</label>
+                    <input type="text" id="email" class="form-control" placeholder="Masukkan kontak Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subjek</label>
+                    <input type="text" id="subject" class="form-control" placeholder="Subjek pesan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" class="form-control" placeholder="Tulis pesan Anda di sini..."></textarea>
+                </div>
+                
+                <button class="submit-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i> Kirim Pesan
+                </button>
+            </div>
+            
+            <div class="price-update-info">
+                <i class="fas fa-clock"></i>
+                Jam Operasional: 09:00 - 21:00 WIB (Setiap Hari)
+            </div>
+        </div>
+
+        <!-- FAQ PAGE -->
+        <div class="main-content" id="faqPage">
+            <div class="faq-container">
+                <h2><i class="fas fa-question-circle"></i> Pertanyaan Umum (FAQ)</h2>
+                <p style="color: #666; margin-bottom: 30px;">Temukan jawaban untuk pertanyaan yang sering diajukan</p>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Berapa lama pengerjaan website?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Pengerjaan website membutuhkan waktu 3-7 hari kerja, tergantung pada kompleksitas dan fitur yang diminta. Website sederhana bisa selesai dalam 3 hari, sedangkan website dengan fitur e-commerce kompleks membutuhkan waktu lebih lama.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Apakah ada garansi untuk produk?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, semua produk kami memiliki garansi:<br>
+                        • Website: 30 hari garansi perbaikan bug<br>
+                        • Bot WhatsApp/Telegram: 15 hari garansi<br>
+                        • Jasa Bug: 7 hari garansi perbaikan ulang<br>
+                        • Source Code: Garansi 1x revisi</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Bagaimana cara pembayaran?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kami menerima berbagai metode pembayaran:<br>
+                        • Transfer Bank (BCA, BRI, Mandiri, BNI)<br>
+                        • E-Wallet (DANA, OVO, GoPay, ShopeePay)<br>
+                        • COD (Cash on Delivery) untuk area tertentu<br>
+                        • Pembayaran bisa dilakukan 50% diawal dan 50% setelah selesai</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Apakah harga bisa nego?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Harga sudah kami tentukan sesuai dengan kualitas dan fitur yang diberikan. Namun untuk proyek besar atau pemesanan dalam jumlah banyak, kami terbuka untuk diskusi. Silakan hubungi admin via WhatsApp atau Telegram untuk negosiasi.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Apakah bisa request fitur custom?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tentu bisa! Kami melayani pengembangan fitur custom sesuai kebutuhan Anda. Silakan konsultasikan kebutuhan Anda dengan admin, dan kami akan memberikan penawaran harga dan waktu pengerjaan yang sesuai.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Bagaimana jika produk tidak sesuai ekspektasi?</h3>
+                        <button class="faq-toggle">+</button>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Kami memberikan revisi gratis sesuai dengan kesepakatan awal. Jika setelah revisi masih belum sesuai, kami akan melakukan refund sesuai kebijakan yang telah disepakati. Komunikasi yang jelas dari awal sangat penting untuk menghindari miss komunikasi.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2><i class="fas fa-question"></i> Pertanyaan Lainnya?</h2>
+                <p style="color: #666; margin-bottom: 20px;">Tanyakan langsung kepada admin kami</p>
+                
+                <div class="form-group">
+                    <input type="text" id="faqName" class="form-control" placeholder="Nama Anda">
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="faqQuestion" class="form-control" placeholder="Tulis pertanyaan Anda di sini..."></textarea>
+                </div>
+                
+                <button class="submit-btn" onclick="askQuestion()">
+                    <i class="fas fa-question-circle"></i> Kirim Pertanyaan
+                </button>
+            </div>
+        </div>
+
+        <!-- RATING PAGE -->
+        <div class="main-content" id="ratingPage">
+            <div class="rating-header">
+                <div class="rating-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="rating-average">4.9/5.0</div>
+                <div class="rating-count">Berdasarkan 257 testimoni pelanggan</div>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">Andi Wijaya</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Pelayanan sangat memuaskan! Website toko online saya jadi lebih profesional. Admin responsif dan pengerjaan cepat sesuai deadline."
+                    </div>
+                    <div class="testimonial-date">15 Maret 2024</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">Sari Dewi</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Bot WhatsApp untuk bisnis saya bekerja dengan sempurna! Sekarang bisa handle banyak customer tanpa khawatir missed message."
+                    </div>
+                    <div class="testimonial-date">10 Maret 2024</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">Budi Santoso</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Jasa bug fixing sangat membantu. Website saya yang error berhasil diperbaiki dengan cepat. Harga juga terjangkau."
+                    </div>
+                    <div class="testimonial-date">5 Maret 2024</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">Rina Amelia</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Membeli source code bot Telegram untuk keperluan bisnis. Code sangat rapi dan mudah dikustomisasi. Recommended!"
+                    </div>
+                    <div class="testimonial-date">28 Februari 2024</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">David Setiawan</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Nomor WhatsApp bisnis yang saya beli sangat berkualitas. Tidak ada masalah sama sekali. Support 24 jam juga sangat membantu."
+                    </div>
+                    <div class="testimonial-date">20 Februari 2024</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-author">Maya Indah</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        "Pembuatan website company profile untuk kantor saya sangat bagus. Desain modern dan responsive. Klien jadi lebih impressed."
+                    </div>
+                    <div class="testimonial-date">15 Februari 2024</div>
+                </div>
+            </div>
+            
+            <div class="rating-form">
+                <h2><i class="fas fa-star"></i> Berikan Rating Anda</h2>
+                <p style="color: #666; margin-bottom: 20px; text-align: center;">Bagikan pengalaman Anda dengan Toko Digital Premium</p>
+                
+                <div class="form-group">
+                    <input type="text" id="ratingName" class="form-control" placeholder="Nama Anda (optional)">
+                </div>
+                
+                <div class="star-rating" id="starRating">
+                    <i class="far fa-star" onclick="rateStar(1)"></i>
+                    <i class="far fa-star" onclick="rateStar(2)"></i>
+                    <i class="far fa-star" onclick="rateStar(3)"></i>
+                    <i class="far fa-star" onclick="rateStar(4)"></i>
+                    <i class="far fa-star" onclick="rateStar(5)"></i>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="ratingReview" class="form-control" placeholder="Tulis review Anda di sini..."></textarea>
+                </div>
+                
+                <button class="submit-btn" onclick="submitRating()">
+                    <i class="fas fa-paper-plane"></i> Kirim Review
+                </button>
+            </div>
+        </div>
+
+        <!-- BLOGS PAGE -->
+        <div class="main-content" id="blogsPage">
+            <div class="blogs-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Website</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 15 Maret 2024
+                        </div>
+                        <h3 class="blog-title">Cara Memilih Jenis Website yang Tepat untuk Bisnis Anda</h3>
+                        <p class="blog-excerpt">
+                            Pelajari perbedaan antara website statis, dinamis, e-commerce, dan blog untuk menentukan mana yang paling sesuai dengan kebutuhan bisnis Anda.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Bot WhatsApp</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 10 Maret 2024
+                        </div>
+                        <h3 class="blog-title">5 Manfaat Bot WhatsApp untuk Meningkatkan Penjualan</h3>
+                        <p class="blog-excerpt">
+                            Temukan bagaimana bot otomatis dapat meningkatkan konversi penjualan, mengurangi biaya operasional, dan meningkatkan kepuasan pelanggan.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Tips & Trik</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 5 Maret 2024
+                        </div>
+                        <h3 class="blog-title">Update Harga Jasa IT Terbaru 2024: Website, Bot, dan Layanan Lainnya</h3>
+                        <p class="blog-excerpt">
+                            Informasi lengkap tentang range harga jasa pembuatan website, bot, dan layanan IT lainnya di tahun 2024. Lengkap dengan perbandingan fitur.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Telegram Bot</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 28 Februari 2024
+                        </div>
+                        <h3 class="blog-title">Cara Membuat Bot Telegram untuk Komunitas atau Bisnis</h3>
+                        <p class="blog-excerpt">
+                            Panduan lengkap untuk pemula yang ingin membuat bot Telegram sederhana untuk mengelola komunitas atau otomatisasi bisnis.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Keamanan</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 20 Februari 2024
+                        </div>
+                        <h3 class="blog-title">Pentingnya SSL dan Keamanan Website untuk Bisnis Online</h3>
+                        <p class="blog-excerpt">
+                            Mengapa SSL sangat penting untuk website bisnis Anda dan bagaimana melindungi website dari serangan hacker dan malware.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <div class="blog-category">Case Study</div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i> 15 Februari 2024
+                        </div>
+                        <h3 class="blog-title">Studi Kasus: Bagaimana Website Meningkatkan Penjualan UMKM 300%</h3>
+                        <p class="blog-excerpt">
+                            Kisah sukses sebuah UMKM yang mengalami peningkatan penjualan signifikan setelah memiliki website profesional dengan sistem e-commerce.
+                        </p>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="newsletter">
+                <h2><i class="fas fa-newspaper"></i> Newsletter</h2>
+                <p style="color: #666; margin-bottom: 20px;">Dapatkan tips, trik, dan informasi terbaru tentang teknologi langsung di email Anda</p>
+                
+                <div class="form-group">
+                    <input type="email" id="newsletterEmail" class="form-control" placeholder="Masukkan email Anda">
+                </div>
+                
+                <button class="submit-btn" onclick="subscribeNewsletter()">
+                    <i class="fas fa-paper-plane"></i> Berlangganan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <h2><i class="fas fa-shopping-cart"></i> Checkout Pesanan</h2>
+            
+            <div class="checkout-items" id="checkoutItems">
+                <!-- Items will be populated here -->
+            </div>
+            
+            <div class="checkout-total">
+                <span>Total:</span>
+                <span id="checkoutTotal">Rp 0</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="customerName">Nama Lengkap</label>
+                <input type="text" id="customerName" class="form-control" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            
+            <div class="form-group">
+                <label for="customerContact">Email / Telegram</label>
+                <input type="text" id="customerContact" class="form-control" placeholder="Masukkan kontak Anda">
+            </div>
+            
+            <div class="form-group">
+                <label for="customerWhatsApp">Nomor WhatsApp</label>
+                <input type="tel" id="customerWhatsApp" class="form-control" placeholder="Contoh: 6281234567890">
+            </div>
+            
+            <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPaymentMethod('dana')">
+                        <div class="payment-icon dana">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <span>DANA</span>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPaymentMethod('ovo')">
+                        <div class="payment-icon ovo">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span>OVO</span>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPaymentMethod('gopay')">
+                        <div class="payment-icon gopay">
+                            <i class="fab fa-google-wallet"></i>
+                        </div>
+                        <span>GoPay</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeCheckoutModal()">Batal</button>
+                <button class="confirm-btn" onclick="processCheckout()">Lanjutkan ke WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Data produk awal
+        let products = [];
+        let cart = [];
+        let currentRating = 0;
+        let selectedPaymentMethod = '';
+        
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '7746790566:AAFXXFSji8GZZo_vUeCcyxw4D3AMNDXE_1o';
+        const TELEGRAM_CHAT_ID = '7235188932';
+        
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.main-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + 'Page').classList.add('active');
+            
+            // Update active button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`.nav-btn[onclick="showPage('${pageId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // Close mobile nav if open
+            closeMobileNav();
+        }
+        
+        // Smooth hamburger menu toggle
+        function toggleMobileNav() {
+            const hamburger = document.getElementById('hamburgerMenu');
+            const mobileNav = document.getElementById('mobileNav');
+            
+            // Toggle active class dengan smooth animation
+            hamburger.classList.toggle('active');
+            
+            // Add animation delay for mobile nav buttons
+            const mobileNavBtns = mobileNav.querySelectorAll('.mobile-nav-btn');
+            mobileNavBtns.forEach((btn, index) => {
+                btn.style.setProperty('--i', index);
+            });
+            
+            // Toggle mobile nav dengan animasi yang sinkron
+            if (mobileNav.classList.contains('active')) {
+                // Tutup dengan animasi
+                setTimeout(() => {
+                    mobileNav.classList.remove('active');
+                    mobileNavBtns.forEach(btn => {
+                        btn.style.opacity = '0';
+                        btn.style.transform = 'translateY(20px)';
+                    });
+                }, 200);
+            } else {
+                // Buka dengan animasi
+                mobileNav.classList.add('active');
+                setTimeout(() => {
+                    mobileNavBtns.forEach((btn, index) => {
+                        setTimeout(() => {
+                            btn.style.opacity = '1';
+                            btn.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    });
+                }, 50);
+            }
+        }
+        
+        function closeMobileNav() {
+            const hamburger = document.getElementById('hamburgerMenu');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileNavBtns = mobileNav.querySelectorAll('.mobile-nav-btn');
+            
+            // Animasikan hamburger kembali ke bentuk semula
+            hamburger.classList.remove('active');
+            
+            // Animasikan tombol navigasi
+            mobileNavBtns.forEach(btn => {
+                btn.style.opacity = '0';
+                btn.style.transform = 'translateY(20px)';
+            });
+            
+            // Tutup mobile nav dengan delay untuk sinkronisasi animasi
+            setTimeout(() => {
+                mobileNav.classList.remove('active');
+            }, 150);
+        }
+        
+        // FAQ functions - FIXED
+        function toggleFAQ(element) {
+            const faqItem = element.classList.contains('faq-item') ? element : element.closest('.faq-item');
+            
+            // Close other FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem && item.classList.contains('open')) {
+                    item.classList.remove('open');
+                    const toggleBtn = item.querySelector('.faq-toggle');
+                    toggleBtn.textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ item
+            faqItem.classList.toggle('open');
+            
+            const toggleBtn = faqItem.querySelector('.faq-toggle');
+            toggleBtn.textContent = faqItem.classList.contains('open') ? '−' : '+';
+        }
+        
+        // Rating functions
+        function rateStar(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.className = 'fas fa-star active';
+                    star.style.animation = `starPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${index * 0.1}s`;
+                } else {
+                    star.className = 'far fa-star';
+                    star.style.animation = '';
+                }
+            });
+        }
+        
+        // Add star pop animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes starPop {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.3); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Function to send message to Telegram
+        async function sendToTelegram(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                return data.ok;
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+        
+        // Form submission functions
+        async function sendMessage() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !subject || !message) {
+                showNotification('Harap isi semua field!', 'error');
+                return;
+            }
+            
+            showNotification('Mengirim pesan ke Telegram...', 'info');
+            
+            const telegramMessage = `
+📨 <b>PESAN BARU DARI WEBSITE</b>
+
+👤 <b>Nama:</b> ${name}
+📧 <b>Kontak:</b> ${email}
+📌 <b>Subjek:</b> ${subject}
+
+💬 <b>Pesan:</b>
+${message}
+
+⏰ <b>Waktu:</b> ${new Date().toLocaleString('id-ID')}
+            `;
+            
+            const success = await sendToTelegram(telegramMessage);
+            
+            if (success) {
+                showNotification('Pesan berhasil dikirim! Admin akan membalas dalam 1x24 jam.', 'success');
+                
+                // Clear form dengan animasi
+                ['name', 'email', 'subject', 'message'].forEach(id => {
+                    const field = document.getElementById(id);
+                    field.style.transition = 'all 0.3s';
+                    field.style.opacity = '0.5';
+                    setTimeout(() => {
+                        field.value = '';
+                        field.style.opacity = '1';
+                    }, 300);
+                });
+            } else {
+                showNotification('Gagal mengirim pesan. Silakan coba lagi.', 'error');
+            }
+        }
+        
+        async function askQuestion() {
+            const name = document.getElementById('faqName').value.trim() || 'Anonim';
+            const question = document.getElementById('faqQuestion').value.trim();
+            
+            if (!question) {
+                showNotification('Harap tulis pertanyaan Anda!', 'error');
+                return;
+            }
+            
+            showNotification('Mengirim pertanyaan ke Telegram...', 'info');
+            
+            const telegramMessage = `
+❓ <b>PERTANYAAN FAQ BARU</b>
+
+👤 <b>Nama:</b> ${name}
+❓ <b>Pertanyaan:</b>
+${question}
+
+⏰ <b>Waktu:</b> ${new Date().toLocaleString('id-ID')}
+            `;
+            
+            const success = await sendToTelegram(telegramMessage);
+            
+            if (success) {
+                showNotification('Pertanyaan berhasil dikirim! Admin akan menjawab via WhatsApp/Telegram.', 'success');
+                
+                // Clear form dengan animasi
+                ['faqName', 'faqQuestion'].forEach(id => {
+                    const field = document.getElementById(id);
+                    field.style.transition = 'all 0.3s';
+                    field.style.opacity = '0.5';
+                    setTimeout(() => {
+                        field.value = '';
+                        field.style.opacity = '1';
+                    }, 300);
+                });
+            } else {
+                showNotification('Gagal mengirim pertanyaan. Silakan coba lagi.', 'error');
+            }
+        }
+        
+        async function submitRating() {
+            const name = document.getElementById('ratingName').value.trim() || 'Anonim';
+            const review = document.getElementById('ratingReview').value.trim();
+            
+            if (currentRating === 0) {
+                showNotification('Harap berikan rating bintang!', 'error');
+                return;
+            }
+            
+            if (!review) {
+                showNotification('Harap tulis review Anda!', 'error');
+                return;
+            }
+            
+            showNotification('Mengirim rating ke Telegram...', 'info');
+            
+            const stars = '⭐'.repeat(currentRating) + '☆'.repeat(5 - currentRating);
+            
+            const telegramMessage = `
+⭐ <b>RATING BARU DARI PELANGGAN</b>
+
+👤 <b>Nama:</b> ${name}
+✨ <b>Rating:</b> ${stars} (${currentRating}/5)
+
+📝 <b>Review:</b>
+${review}
+
+⏰ <b>Waktu:</b> ${new Date().toLocaleString('id-ID')}
+            `;
+            
+            const success = await sendToTelegram(telegramMessage);
+            
+            if (success) {
+                showNotification('Terima kasih atas review Anda! Review akan muncul setelah moderasi.', 'success');
+                
+                // Clear form dengan animasi
+                currentRating = 0;
+                document.querySelectorAll('#starRating i').forEach(star => {
+                    star.className = 'far fa-star';
+                    star.style.animation = '';
+                });
+                
+                ['ratingName', 'ratingReview'].forEach(id => {
+                    const field = document.getElementById(id);
+                    field.style.transition = 'all 0.3s';
+                    field.style.opacity = '0.5';
+                    setTimeout(() => {
+                        field.value = '';
+                        field.style.opacity = '1';
+                    }, 300);
+                });
+            } else {
+                showNotification('Gagal mengirim rating. Silakan coba lagi.', 'error');
+            }
+        }
+        
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if (!email) {
+                showNotification('Harap masukkan email Anda!', 'error');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Format email tidak valid!', 'error');
+                return;
+            }
+            
+            // Simulate subscription
+            showNotification('Berhasil berlangganan newsletter! Cek email Anda untuk konfirmasi.', 'success');
+            
+            // Clear form dengan animasi
+            const field = document.getElementById('newsletterEmail');
+            field.style.transition = 'all 0.3s';
+            field.style.opacity = '0.5';
+            setTimeout(() => {
+                field.value = '';
+                field.style.opacity = '1';
+            }, 300);
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Shopping cart functions
+        async function loadProducts() {
+            try {
+                const response = await fetch('get_products.php');
+                products = await response.json();
+                displayProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                // Fallback data
+                products = [
+                    { id: 1, name: "Website", price: 300000, icon: "fas fa-globe", description: "Pembuatan website responsif dengan fitur lengkap" },
+                    { id: 2, name: "Bot WhatsApp", price: 20000, icon: "fab fa-whatsapp", description: "Bot otomatis untuk WhatsApp Business" },
+                    { id: 3, name: "Bot Telegram", price: 15000, icon: "fab fa-telegram", description: "Bot Telegram custom untuk berbagai keperluan" },
+                    { id: 4, name: "Nomor WhatsApp", price: 7000, icon: "fas fa-phone-alt", description: "Nomor WhatsApp khusus untuk bisnis" },
+                    { id: 5, name: "Nomor Telegram", price: 5000, icon: "fab fa-telegram-plane", description: "Akun Telegram premium" },
+                    { id: 6, name: "Jasa Bug", price: 3000, icon: "fas fa-bug", description: "Jasa perbaikan bug dan error" },
+                    { id: 7, name: "SC Bug", price: 25000, icon: "fas fa-code", description: "Source code lengkap untuk bug tertentu" }
+                ];
+                displayProducts();
+            }
+        }
+
+        function displayProducts() {
+            const container = document.getElementById('productsContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.style.animation = 'fadeIn 0.5s ease';
+                
+                const hasDiscount = product.original_price && product.original_price > product.price;
+                
+                productCard.innerHTML = `
+                    ${hasDiscount ? '<div class="discount-badge">DISKON</div>' : ''}
+                    <div class="product-icon">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">
+                        Rp ${product.price.toLocaleString('id-ID')}
+                        ${hasDiscount ? `<span class="original-price">Rp ${product.original_price.toLocaleString('id-ID')}</span>` : ''}
+                    </div>
+                    <p class="product-description">${product.description}</p>
+                    <button class="order-btn" onclick="addToCart(${product.id})">
+                        <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                    </button>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification(`${product.name} ditambahkan ke keranjang!`);
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (!cartItems || !cartTotal) return;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #888;">Keranjang kosong</p>';
+                cartTotal.textContent = 'Rp 0';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="cart-item" style="animation: fadeIn 0.3s ease ${index * 0.1}s;">
+                        <div class="cart-item-name">
+                            ${item.name} (${item.quantity}x)
+                        </div>
+                        <div class="cart-item-price">
+                            Rp ${itemTotal.toLocaleString('id-ID')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = itemsHTML;
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // Checkout functions
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showNotification('Keranjang kosong! Tambah produk terlebih dahulu.', 'error');
+                return;
+            }
+            
+            // Reset selected payment method
+            selectedPaymentMethod = '';
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            
+            // Reset form fields
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerContact').value = '';
+            document.getElementById('customerWhatsApp').value = '';
+            
+            // Update checkout items
+            const checkoutItems = document.getElementById('checkoutItems');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHTML += `
+                    <div class="checkout-item">
+                        <span>${item.name} (${item.quantity}x)</span>
+                        <span>Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+            });
+            
+            checkoutItems.innerHTML = itemsHTML;
+            checkoutTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            
+            // Show modal
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(m => {
+                m.classList.remove('selected');
+            });
+            
+            const selectedElement = document.querySelector(`[onclick="selectPaymentMethod('${method}')"]`);
+            if (selectedElement) {
+                selectedElement.classList.add('selected');
+            }
+        }
+
+        function processCheckout() {
+            const name = document.getElementById('customerName').value.trim();
+            const contact = document.getElementById('customerContact').value.trim();
+            const whatsapp = document.getElementById('customerWhatsApp').value.trim();
+            
+            if (!name) {
+                showNotification('Harap isi nama lengkap!', 'error');
+                return;
+            }
+            
+            if (!contact) {
+                showNotification('Harap isi email atau Telegram!', 'error');
+                return;
+            }
+            
+            if (!whatsapp) {
+                showNotification('Harap isi nomor WhatsApp!', 'error');
+                return;
+            }
+            
+            if (!selectedPaymentMethod) {
+                showNotification('Harap pilih metode pembayaran!', 'error');
+                return;
+            }
+            
+            // Format WhatsApp number (remove + if exists)
+            const formattedWhatsApp = whatsapp.replace(/^\+/, '');
+            
+            // Calculate total
+            let total = 0;
+            let message = `Halo Admin! Saya ingin memesan:\n\n`;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `✅ ${item.name}\n`;
+                message += `   Jumlah: ${item.quantity}\n`;
+                message += `   Harga: Rp ${itemTotal.toLocaleString('id-ID')}\n\n`;
+            });
+            
+            message += `💰 TOTAL: Rp ${total.toLocaleString('id-ID')}\n\n`;
+            message += `👤 Nama: ${name}\n`;
+            message += `📧 Kontak: ${contact}\n`;
+            message += `📱 WhatsApp: ${formattedWhatsApp}\n`;
+            message += `💳 Metode Pembayaran: ${selectedPaymentMethod.toUpperCase()}\n\n`;
+            message += `Saya sudah melakukan checkout dari website, mohon konfirmasi lebih lanjut.`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = "6282130455080";
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Close modal first
+            closeCheckoutModal();
+            
+            // Open WhatsApp
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+                
+                // Clear cart with animation
+                const cartItems = document.getElementById('cartItems');
+                cartItems.style.opacity = '0.5';
+                cartItems.style.transform = 'translateX(-20px)';
+                cartItems.style.transition = 'all 0.3s';
+                
+                setTimeout(() => {
+                    cart = [];
+                    updateCart();
+                    cartItems.style.opacity = '1';
+                    cartItems.style.transform = 'translateX(0)';
+                }, 300);
+                
+                showNotification('Pesanan berhasil! Silakan lanjutkan ke WhatsApp.', 'success');
+            }, 300);
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = '#f72585';
+            } else if (type === 'info') {
+                notification.style.background = '#ff9e00';
+            } else {
+                notification.style.background = '#4cc9f0';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function autoRefreshPrices() {
+            setInterval(() => {
+                if (document.getElementById('homePage').classList.contains('active')) {
+                    loadProducts();
+                    updateCart();
+                }
+            }, 30000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            autoRefreshPrices();
+            
+            // Initialize FAQ dengan click event
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const answer = item.querySelector('.faq-answer');
+                answer.style.maxHeight = '0';
+                
+                // Add event listener for FAQ toggle
+                item.addEventListener('click', function(e) {
+                    // Prevent event from triggering on toggle button
+                    if (!e.target.classList.contains('faq-toggle')) {
+                        toggleFAQ(this);
+                    }
+                });
+            });
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification('Harga real-time dari Admin Telegram!', 'success');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
